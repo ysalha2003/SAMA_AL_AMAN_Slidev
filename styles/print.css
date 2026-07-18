@@ -1,0 +1,8 @@
+@media print {
+  /* Reveal drawer/tooltip content is JS-driven; ensure core content stays visible.
+     Interactive detail is duplicated in appendices, so nothing is lost in PDF. */
+  .term-pop { position: static !important; display: block !important; box-shadow: none !important; border: 1px solid #ccc; }
+  .drawer-trigger, .term-close, .drawer-close { display: none !important; }
+  .slidev-layout { padding: 1.6rem 2rem; }
+  .card, .role-panel, .pipe-detail { box-shadow: none !important; }
+}

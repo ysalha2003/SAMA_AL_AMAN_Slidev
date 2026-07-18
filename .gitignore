@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-preview/
+.slidev/
+*.log
+qa-*.png
+qb-*.png
+.DS_Store

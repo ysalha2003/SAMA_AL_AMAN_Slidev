@@ -1,0 +1,42 @@
+# نشر العرض على GitLab Pages بعد اجتياز التحقق. لا مفاتيح ولا Tokens.
+image: node:22
+
+variables:
+  # مسار فرعي قابل للضبط: افتراضيًا اسم المشروع.
+  BASE_PATH: "/$CI_PROJECT_NAME/"
+
+stages:
+  - validate
+  - build
+  - deploy
+
+cache:
+  key:
+    files:
+      - pnpm-lock.yaml
+  paths:
+    - node_modules/
+    - .pnpm-store/
+
+before_script:
+  - corepack enable
+  - pnpm config set store-dir .pnpm-store
+  - pnpm install --frozen-lockfile
+
+validate:
+  stage: validate
+  script:
+    - node scripts/validate-content.mjs
+    - node scripts/check-terms.mjs
+    - node scripts/check-secrets.mjs
+
+pages:
+  stage: deploy
+  script:
+    # نسخة عامة بدون Speaker Notes، تحت المسار الفرعي.
+    - pnpm exec slidev build --base "$BASE_PATH" --without-notes --out public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

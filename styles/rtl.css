@@ -1,0 +1,11 @@
+html, body, #app { direction: rtl; }
+.slidev-layout { direction: rtl; text-align: right; }
+.slidev-layout ul, .slidev-layout ol { padding-inline-start: 1.3em; padding-inline-end: 0; }
+
+/* Keep technical terms / numbers / paths left-to-right inside Arabic text */
+.ltr, bdi[dir="ltr"], .term bdi, code { direction: ltr; unicode-bidi: isolate; }
+.number { direction: ltr; unicode-bidi: isolate; }
+.term { unicode-bidi: isolate; }
+
+/* Slidev nav controls should not flip awkwardly */
+.slidev-controls { direction: ltr; }

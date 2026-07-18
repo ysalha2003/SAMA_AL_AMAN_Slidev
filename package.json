@@ -1,0 +1,23 @@
+{
+  "name": "sama-al-aman-slidev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base /sama-al-aman/",
+    "build:root": "slidev build",
+    "export:pdf": "slidev export --format pdf",
+    "validate:content": "node scripts/validate-content.mjs",
+    "validate:terms": "node scripts/check-terms.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check": "pnpm run validate:content && pnpm run validate:terms && pnpm run check:secrets && pnpm run build"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.1.0",
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.61.1"
+  }
+}
