@@ -235,7 +235,7 @@ layout: two-cols
     'fontFamily': 'Noto Kufi Arabic, Segoe UI, Arial, sans-serif',
     'textColor': '#0b3a5c'
   },
-  'flowchart': { 'curve': 'basis', 'padding': 18, 'htmlLabels': true, 'nodeSpacing': 26, 'rankSpacing': 44 }
+  'flowchart': { 'curve': 'basis', 'padding': 34, 'htmlLabels': true, 'nodeSpacing': 26, 'rankSpacing': 50 }
 }}%%
 flowchart TB
   GM("المدير العام"):::tier0
@@ -459,7 +459,7 @@ layout: two-cols
     'fontFamily': 'Noto Kufi Arabic, Segoe UI, Arial, sans-serif',
     'textColor': '#0b3a5c'
   },
-  'flowchart': { 'curve': 'basis', 'padding': 18, 'htmlLabels': true, 'nodeSpacing': 30, 'rankSpacing': 50 }
+  'flowchart': { 'curve': 'basis', 'padding': 34, 'htmlLabels': true, 'nodeSpacing': 30, 'rankSpacing': 56 }
 }}%%
 flowchart RL
   ERP("ERPNext — النظام المركزي"):::tier0
