@@ -3,7 +3,7 @@ import { glossary } from '../data/glossary'
 </script>
 
 <template>
-  <DetailDrawer label="قاموس المصطلحات" title="قاموس المصطلحات — 22 مصطلحًا">
+  <DetailDrawer label="قاموس المصطلحات" title="قاموس المصطلحات (22 مصطلحًا)">
     <table>
       <thead><tr><th>المصطلح</th><th>المقابل العربي</th><th>الشرح</th></tr></thead>
       <tbody>

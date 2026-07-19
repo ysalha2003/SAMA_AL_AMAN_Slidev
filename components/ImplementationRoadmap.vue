@@ -15,7 +15,7 @@ import { roadmapPhases } from '../data/roadmap'
       <ul class="clean">
         <li v-for="t in p.tasks" :key="t.id">
           <span class="ir-t">{{ t.number }}</span> {{ t.task }}
-          <span class="ir-owner">— {{ t.owner }}</span>
+          <span class="ir-owner">({{ t.owner }})</span>
         </li>
       </ul>
       <p class="ir-gate"><strong>بوابة الانتقال:</strong> {{ p.gate }}</p>

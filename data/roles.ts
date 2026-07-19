@@ -16,7 +16,7 @@ export interface Role {
 export const roles: Role[] = [
   {
     id: 'ROLE-001',
-    title: 'مدير المبيعات والتسويق (جدة — المقر الرئيسي)',
+    title: 'مدير المبيعات والتسويق (جدة: المقر الرئيسي)',
     level: 'مدير',
     reportsTo: 'المدير العام',
     supervises: 'مشرفو المبيعات (جدة + الرياض)، منسقو المبيعات، فريق التسويق، فريق Telemarketing',
@@ -85,7 +85,7 @@ export const roles: Role[] = [
   },
   {
     id: 'ROLE-005',
-    title: 'مسوّق محتوى (جدة — المقر الرئيسي)',
+    title: 'مسوّق محتوى (جدة: المقر الرئيسي)',
     level: 'تنفيذي',
     reportsTo: 'مدير المبيعات والتسويق',
     responsibilities: [
@@ -116,7 +116,7 @@ export const roles: Role[] = [
   },
   {
     id: 'ROLE-007',
-    title: 'فريق Telemarketing (جدة — المقر الرئيسي)',
+    title: 'فريق Telemarketing (جدة: المقر الرئيسي)',
     level: 'تنفيذي',
     reportsTo: 'مدير المبيعات والتسويق',
     responsibilities: [

@@ -16,7 +16,7 @@ const total = computed(() => props.branch === 'jeddah' ? jeddahTotal : riyadhTot
         <td class="bs-count number">{{ r.count }}</td>
         <td>{{ r.note }} <StatusBadge v-if="r.tag === 'يحتاج تأكيدًا'" tag="يحتاج تأكيدًا" /></td>
       </tr>
-      <tr class="bs-total"><td>الإجمالي</td><td class="number">{{ total }}</td><td>—</td></tr>
+      <tr class="bs-total"><td>الإجمالي</td><td class="number">{{ total }}</td><td></td></tr>
     </tbody>
   </table>
 </template>

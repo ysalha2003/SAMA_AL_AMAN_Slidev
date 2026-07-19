@@ -1,6 +1,8 @@
 ---
 theme: default
-title: مقترح إعادة هيكلة منظومة المبيعات والتسويق — سما الأمان القابضة
+title: 'مقترح إعادة هيكلة منظومة المبيعات والتسويق: سما الأمان القابضة'
+titleTemplate: '%s'
+favicon: /favicon.svg
 info: عرض تنفيذي عربي مبني على المقترح المحسّن (الإصدار 1.1). كل قيمة موسومة بحالتها.
 htmlAttrs:
   lang: ar
@@ -33,7 +35,7 @@ mdc: true
 
 # هدف هذا العرض
 
-<p class="lead">ينقل هذا العرض المقترح من مستند إلى قرار. يوضح الوضع الحالي، والمشكلات، والهيكل المقترح، ومسار العمل من الفرصة إلى ما بعد البيع، والمؤشرات والميزانية والمخاطر — بلغة الإدارة، ومع تمييز واضح لكل قيمة.</p>
+<p class="lead">ينقل هذا العرض المقترح من مستند إلى قرار. يوضح الوضع الحالي، والمشكلات، والهيكل المقترح، ومسار العمل من الفرصة إلى ما بعد البيع، والمؤشرات والميزانية والمخاطر بلغة الإدارة، ومع تمييز واضح لكل قيمة.</p>
 
 <div class="cards cols-3" style="margin-top:1.2rem">
 <div class="card" v-click><h3>ماذا سترى؟</h3><p>الوضع، الهيكل، الأدوار، المسار، التسويق، الأنظمة، المؤشرات، الميزانية، الجدول، المخاطر.</p></div>
@@ -126,7 +128,7 @@ mdc: true
 layout: two-cols
 ---
 
-# القسم الثاني — الوضع الحالي
+# القسم الثاني: الوضع الحالي
 
 المشكلات السبع وأثرها، ولماذا يجب التغيير
 
@@ -159,7 +161,7 @@ layout: two-cols
 </div>
 
 <!--
-الرسالة: الأثر تراكمي — كل مشكلة تغذّي الأخرى. لا أرقام خسائر مخترعة هنا؛ الأثر وصفي كما في المصدر.
+الرسالة: الأثر تراكمي؛ كل مشكلة تغذّي الأخرى. لا أرقام خسائر مخترعة هنا؛ الأثر وصفي كما في المصدر.
 -->
 
 ---
@@ -202,7 +204,7 @@ layout: two-cols
 layout: two-cols
 ---
 
-# القسم الثالث — الهيكل المقترح
+# القسم الثالث: الهيكل المقترح
 
 الهيكل، الحوكمة بين الفرعين، الأدوار، وتوزيع الفريق
 
@@ -217,26 +219,7 @@ layout: two-cols
 
 # الهيكل التنظيمي العام
 
-```mermaid {scale: 0.62}
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#0b3a5c',
-    'primaryTextColor': '#ffffff',
-    'primaryBorderColor': '#072a44',
-    'lineColor': '#9aa9b1',
-    'secondaryColor': '#ffffff',
-    'secondaryTextColor': '#0b3a5c',
-    'secondaryBorderColor': '#0b3a5c',
-    'tertiaryColor': '#eef3f7',
-    'tertiaryTextColor': '#0b3a5c',
-    'tertiaryBorderColor': '#b7c8d8',
-    'fontSize': '15px',
-    'fontFamily': 'Noto Kufi Arabic, Segoe UI, Arial, sans-serif',
-    'textColor': '#0b3a5c'
-  },
-  'flowchart': { 'curve': 'basis', 'padding': 34, 'htmlLabels': true, 'nodeSpacing': 26, 'rankSpacing': 50 }
-}}%%
+```mermaid {scale: 0.62, theme: 'base', themeVariables: { primaryColor: '#0b3a5c', primaryTextColor: '#ffffff', primaryBorderColor: '#072a44', lineColor: '#9aa9b1', secondaryColor: '#ffffff', secondaryTextColor: '#0b3a5c', secondaryBorderColor: '#0b3a5c', tertiaryColor: '#eef3f7', tertiaryTextColor: '#0b3a5c', tertiaryBorderColor: '#b7c8d8', fontSize: '15px', textColor: '#0b3a5c' }, flowchart: { curve: 'basis', padding: 34, htmlLabels: true, nodeSpacing: 30, rankSpacing: 56 }}
 flowchart TB
   GM("المدير العام"):::tier0
   SM("إدارة المبيعات والتسويق"):::tier1
@@ -289,7 +272,7 @@ flowchart TB
 
 ---
 
-# توزيع الفريق — فرع جدة (المقر الرئيسي)
+# توزيع الفريق: فرع جدة (المقر الرئيسي)
 
 <BranchStaffing branch="jeddah" />
 
@@ -299,7 +282,7 @@ flowchart TB
 
 ---
 
-# توزيع الفريق — فرع الرياض
+# توزيع الفريق: فرع الرياض
 
 <BranchStaffing branch="riyadh" />
 
@@ -327,7 +310,7 @@ flowchart TB
 layout: two-cols
 ---
 
-# القسم الرابع — مسار العمل
+# القسم الرابع: مسار العمل
 
 من الفرصة إلى التسليم، القواعد الذهبية، وما بعد البيع
 
@@ -406,7 +389,7 @@ layout: two-cols
 layout: two-cols
 ---
 
-# القسم الخامس — التسويق والأنظمة
+# القسم الخامس: التسويق والأنظمة
 
 القنوات، المحتوى، والمنظومة التقنية
 
@@ -443,30 +426,13 @@ layout: two-cols
 
 # العلاقة بين ERPNext والوحدات
 
-```mermaid {scale: 0.68}
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#0b3a5c',
-    'primaryTextColor': '#ffffff',
-    'primaryBorderColor': '#072a44',
-    'lineColor': '#9aa9b1',
-    'secondaryColor': '#eef3f7',
-    'secondaryTextColor': '#0b3a5c',
-    'secondaryBorderColor': '#b7c8d8',
-    'tertiaryColor': '#f6f8fa',
-    'fontSize': '15px',
-    'fontFamily': 'Noto Kufi Arabic, Segoe UI, Arial, sans-serif',
-    'textColor': '#0b3a5c'
-  },
-  'flowchart': { 'curve': 'basis', 'padding': 34, 'htmlLabels': true, 'nodeSpacing': 30, 'rankSpacing': 56 }
-}}%%
+```mermaid {scale: 0.68, theme: 'base', themeVariables: { primaryColor: '#0b3a5c', primaryTextColor: '#ffffff', primaryBorderColor: '#072a44', lineColor: '#9aa9b1', secondaryColor: '#eef3f7', secondaryTextColor: '#0b3a5c', secondaryBorderColor: '#b7c8d8', tertiaryColor: '#f6f8fa', fontSize: '15px', textColor: '#0b3a5c' }, flowchart: { curve: 'basis', padding: 34, htmlLabels: true, nodeSpacing: 30, rankSpacing: 56 }}
 flowchart RL
-  ERP("ERPNext — النظام المركزي"):::tier0
+  ERP("ERPNext: النظام المركزي"):::tier0
   ERP --> CRM("CRM: العملاء والفرص والعروض"):::tier2
   ERP --> PRJ("المشاريع والمهام"):::tier2
   ERP --> ACC("المحاسبة والمخزون"):::tier2
-  ERP --> WEB("الموقع — Frappe Builder"):::tier2
+  ERP --> WEB("الموقع: Frappe Builder"):::tier2
   CRM -->|"عرض مقبول"| PRJ
   PRJ -->|"مهام + مسؤول + تاريخ"| TASK("Task Manager"):::tier2
 
@@ -484,7 +450,7 @@ flowchart RL
 layout: two-cols
 ---
 
-# القسم السادس — القياس والتنفيذ
+# القسم السادس: القياس والتنفيذ
 
 المؤشرات، الميزانية، الجدول، المخاطر، والتوصية
 
@@ -501,7 +467,7 @@ layout: two-cols
 
 <KpiCockpit />
 
-<p class="muted" style="font-size:.72rem;margin-top:.4rem">جميع القيم <StatusBadge tag="هدف مستهدف" /> — تُراجع أسبوعيًا على مستوى المشرف وشهريًا على مستوى الإدارة، وترتبط بسجلات النظام.</p>
+<p class="muted" style="font-size:.72rem;margin-top:.4rem">جميع القيم <StatusBadge tag="هدف مستهدف" />، تُراجع أسبوعيًا على مستوى المشرف وشهريًا على مستوى الإدارة، وترتبط بسجلات النظام.</p>
 
 <!--
 الهدف: عرض المؤشرات كأهداف لا نتائج.
@@ -540,7 +506,7 @@ layout: two-cols
 <div class="note-box" style="margin-top:.7rem">تُحدَّد ملكية لكل خطر عند الاعتماد، وتُراجع المخاطر أسبوعيًا خلال أول 12 أسبوعًا. المخاطر عالية الاحتمال والتأثير تتحول إلى إجراءات بمواعيد ومسؤولين. <StatusBadge tag="مقترح" /></div>
 
 <!--
-الرسالة: المخاطر معروفة ولها خطط. أعلاها: ضعف جودة البيانات وعدم التزام المندوبين — وكلاهما يُعالج بربط التسجيل بالعمولة والمراجعة الأسبوعية.
+الرسالة: المخاطر معروفة ولها خطط. أعلاها: ضعف جودة البيانات وعدم التزام المندوبين، وكلاهما يُعالج بربط التسجيل بالعمولة والمراجعة الأسبوعية.
 -->
 
 ---
@@ -596,36 +562,57 @@ layout: section
 
 # الملاحق
 
-<p style="color:#cbdcea">الجداول الكاملة ومرجع المحتوى — للنقاش التفصيلي</p>
+<p style="color:#cbdcea">الجداول الكاملة ومرجع المحتوى، للنقاش التفصيلي</p>
 
 ---
 
-# ملحق أ — الجدول الكامل لمسار العمل
+# ملحق أ: الجدول الكامل لمسار العمل
 
 <PipelineTable />
 
 ---
 
-# ملحق ب — جدول التوظيف الكامل
+# ملحق ب: جدول التوظيف الكامل
 
 <StaffingTables />
 
 ---
 
-# ملحق ج — جدول المهام الخمس عشرة (خارطة التنفيذ)
+# ملحق ج: جدول المهام الخمس عشرة (خارطة التنفيذ)
 
 <RoadmapTable />
 
 ---
 
-# ملحق د — قاموس المصطلحات
+# ملحق د: قاموس المصطلحات
 
 <GlossaryTable />
 
 ---
 
-# ملحق هـ — البنود السبعة والملاحظات التحريرية
+# ملحق هـ: البنود السبعة والملاحظات التحريرية
 
 <ConfirmationChecklist show-clarifications />
 
 <p class="muted" style="font-size:.72rem;margin-top:.5rem">الملاحظات التحريرية إضافية ولا تغيّر العدد الرسمي للبنود السبعة. خريطة مطابقة المحتوى الكاملة في ملف <bdi dir="ltr">CONTENT_FIDELITY.md</bdi> داخل المشروع.</p>
+
+---
+layout: center
+class: colophon
+---
+
+<div class="colophon-inner">
+<div class="colophon-rule"></div>
+<h2>شكرًا لوقتكم</h2>
+<p class="colophon-note">أُعِدّ هذا العرض داخليًا بالتعاون مع شريكنا التقني، اعتمادًا على المقترح المحسّن (الإصدار 1.1) بكامل محتواه. للاستفسار عن أي تفصيل في المحتوى أو المتابعة بعد جلسة الاعتماد:</p>
+<div class="colophon-card">
+  <span class="name">محمد حبرون</span>
+  <span class="detail">+966 59 979 1400</span>
+  <span class="detail">habroon@gmail.com</span>
+</div>
+<p class="colophon-foot">سما الأمان القابضة · يوليو 2026</p>
+</div>
+
+<!--
+شريحة ختامية بهوية بصرية مختلفة عمدًا عن الغلاف والفواصل، لتُقرأ كخاتمة لا كقسم إضافي. تُعرض بعد الملاحق كآخر شريحة في العرض.
+-->

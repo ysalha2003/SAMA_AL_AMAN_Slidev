@@ -230,6 +230,65 @@ ul.clean li:first-child, ol.clean li:first-child {
 /* ── Muted text ───────────────────────────────────────── */
 .muted { color: var(--deck-muted); }
 
+/* ── Closing / colophon slide ─────────────────────────── */
+/* Deliberately distinct from the cover and section dividers: a darker,
+   quieter composition with a single gold rule and a compact contact card,
+   signalling "this is the close" rather than another content section. */
+.slidev-layout.colophon {
+  background: radial-gradient(circle at 30% 20%, #0e4467 0%, #072a44 55%, #051d33 100%);
+  color: #eaf1f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.colophon-inner {
+  max-width: 640px;
+  text-align: center;
+}
+.colophon-rule {
+  width: 56px;
+  height: 3px;
+  background: var(--deck-accent, #b07c1f);
+  margin: 0 auto 1.4rem;
+  border-radius: 2px;
+}
+.colophon-inner h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  margin: 0 0 0.6rem;
+}
+.colophon-note {
+  color: #9fbdd6;
+  font-size: 0.85rem;
+  line-height: 1.9;
+  margin: 0 0 1.8rem;
+}
+.colophon-card {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.1rem 2rem;
+  border: 1px solid rgba(176, 124, 31, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.colophon-card .name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.colophon-card .detail {
+  color: #cbdcea;
+  font-size: 0.85rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.colophon-foot {
+  color: #6f95b3;
+  font-size: 0.72rem;
+  margin-top: 2rem;
+}
+
 /* ── Progressive reveal animation ─────────────────────── */
 .slidev-vclick-target {
   transition: opacity 0.35s ease, transform 0.35s ease;
@@ -247,12 +306,21 @@ ul.clean li:first-child, ol.clean li:first-child {
    its outermost nodes pushed past the slide edge. width:100% !important
    forces the SVG itself to the container's width — after that, max-width is
    just a safety net — so no node can ever sit outside the visible frame. */
+/* Mermaid renders its output inside a shadow root, so selectors in this
+   stylesheet can never match elements inside the diagram (shadow DOM blocks
+   external selector matching). Only *inherited* CSS properties — direction,
+   text-align, font-family, color — cross the shadow boundary automatically.
+   That's why direction/text-align must be set correctly right here on the
+   host, not on any ".node label"-style selector below: those rules cannot
+   reach inside and were silently no-ops. Arabic node labels need direction:
+   rtl to lay out and center properly instead of overflowing their box. */
 .slidev-layout .mermaid,
 .slidev-layout div[class*="mermaid"] {
   display: flex;
   justify-content: center;
   align-items: center;
-  direction: ltr;
+  direction: rtl;
+  text-align: center;
   unicode-bidi: isolate;
   width: 100%;
   overflow: hidden;
@@ -296,7 +364,6 @@ ul.clean li:first-child, ol.clean li:first-child {
   fill: #9aa9b1 !important;
   stroke: #9aa9b1 !important;
 }
-
 /* ── Print / export ───────────────────────────────────── */
 @media print {
   .slidev-layout { padding: 1.6rem 2rem; }
