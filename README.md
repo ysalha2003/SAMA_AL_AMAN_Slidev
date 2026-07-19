@@ -23,8 +23,9 @@ pnpm dev              # خادم التطوير مع الفتح التلقائي
 | الأمر | الوظيفة |
 |---|---|
 | `pnpm dev` | خادم التطوير |
-| `pnpm build` | بناء نسخة الإنتاج تحت المسار `/sama-al-aman/` إلى `dist/` |
-| `pnpm build:root` | بناء تحت الجذر `/` (للمعاينة المحلية) |
+| `pnpm build` | بناء نسخة الإنتاج تحت الجذر `/` إلى `dist/` (هذا ما يُنشر على sama.appstation.top) |
+| `pnpm build:subpath` | بناء تحت مسار فرعي `/sama-al-aman/` (نمط قديم، غير مستخدم حاليًا) |
+| `python scripts/deploy.py` | نشر `dist/` الحالي مباشرة على https://sama.appstation.top (نسخة احتياطية تلقائية أولًا) |
 | `pnpm export:pdf` | تصدير PDF (يتطلب `playwright-chromium`) |
 | `pnpm validate:content` | التحقق من أعداد المحتوى وتفرّد المعرفات |
 | `pnpm validate:terms` | التحقق من شرح كل مصطلح إنجليزي في القاموس |
@@ -40,9 +41,12 @@ pnpm dev              # خادم التطوير مع الفتح التلقائي
 
 ## البناء والتصدير
 ```powershell
-pnpm build            # dist/ جاهز للنشر تحت /sama-al-aman/
+pnpm build            # dist/ جاهز للنشر على sama.appstation.top
 pnpm export:pdf       # sama-al-aman.pdf
 ```
+
+## النشر المباشر (الطريقة المعتمدة حاليًا)
+العرض منشور فعليًا على **https://sama.appstation.top**. راجع `HOW_TO_UPDATE.md` للدليل المختصر.
 
 ## النشر على GitLab Pages
 `.gitlab-ci.yml` يثبّت الاعتماديات من القفل، يشغّل التحققات الثلاثة، يبني نسخة **بدون Speaker Notes** تحت مسار فرعي (متغير `BASE_PATH`، افتراضيًا اسم المشروع)، وينشر مجلد `public`. لا مفاتيح ولا Tokens.
