@@ -1,8 +1,16 @@
+/* Print / Export — High Resolution */
 @media print {
-  /* Reveal drawer/tooltip content is JS-driven; ensure core content stays visible.
-     Interactive detail is duplicated in appendices, so nothing is lost in PDF. */
-  .term-pop { position: static !important; display: block !important; box-shadow: none !important; border: 1px solid #ccc; }
-  .drawer-trigger, .term-close, .drawer-close { display: none !important; }
   .slidev-layout { padding: 1.6rem 2rem; }
-  .card, .role-panel, .pipe-detail { box-shadow: none !important; }
+  .card, .kpi-group, .pig-card, .gr-card, .asf li {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  /* Reveal all hidden v-click content for export */
+  .slidev-vclick-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  /* Ensure tables fit */
+  table { font-size: 0.72rem; }
 }

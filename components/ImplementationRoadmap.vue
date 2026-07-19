@@ -5,9 +5,18 @@ import { roadmapPhases } from '../data/roadmap'
 <template>
   <div class="ir" dir="rtl">
     <div v-for="(p, i) in roadmapPhases" :key="p.id" class="ir-phase">
-      <header><span class="ir-num">{{ i + 1 }}</span><div><h3>{{ p.title }}</h3><span class="ir-period">{{ p.period }}</span></div></header>
+      <header>
+        <span class="ir-num">{{ i + 1 }}</span>
+        <div>
+          <h3>{{ p.title }}</h3>
+          <span class="ir-period">{{ p.period }}</span>
+        </div>
+      </header>
       <ul class="clean">
-        <li v-for="t in p.tasks" :key="t.id"><span class="ir-t">{{ t.number }}</span> {{ t.task }} <span class="ir-owner">— {{ t.owner }}</span></li>
+        <li v-for="t in p.tasks" :key="t.id">
+          <span class="ir-t">{{ t.number }}</span> {{ t.task }}
+          <span class="ir-owner">— {{ t.owner }}</span>
+        </li>
       </ul>
       <p class="ir-gate"><strong>بوابة الانتقال:</strong> {{ p.gate }}</p>
     </div>
@@ -16,7 +25,12 @@ import { roadmapPhases } from '../data/roadmap'
 
 <style scoped>
 .ir { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: .64em; }
-.ir-phase { border: 1px solid #d5dde2; border-radius: 11px; background: #fff; padding: 9px 11px; display: flex; flex-direction: column; }
+.ir-phase {
+  border: 1px solid #d5dde2; border-left: 3px solid #b07c1f;
+  border-radius: 12px; background: #fff; padding: 10px 12px;
+  display: flex; flex-direction: column;
+  box-shadow: 0 1px 2px rgba(11, 42, 60, 0.05), 0 6px 20px rgba(11, 42, 60, 0.03);
+}
 .ir-phase header { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
 .ir-num { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 50%; background: #0b3a5c; color: #fff; font-weight: 800; }
 .ir-phase h3 { margin: 0; font-size: .95em; color: #0b3a5c; }

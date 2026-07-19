@@ -23,9 +23,10 @@ const tone = (v: string) => v === 'عالي' ? 'high' : v === 'متوسط' ? 'mi
 <style scoped>
 .risk-table { width: 100%; border-collapse: collapse; font-size: .68em; }
 .risk-table th, .risk-table td { border: 1px solid #d5dde2; padding: 7px 10px; text-align: start; vertical-align: top; }
-.risk-table th { background: #0b3a5c; color: #fff; }
+.risk-table th { background: #0b3a5c; color: #fff; font-weight: 700; }
+.risk-table tbody tr:nth-child(even) { background: #f4f7f9; }
 .risk-name { font-weight: 700; color: #1c2b33; }
-.chip { display: inline-block; padding: 1px 10px; border-radius: 999px; font-weight: 700; font-size: .92em; }
+.chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: .9em; }
 .chip.high { background: #f7e0dd; color: #8f2f26; }
 .chip.mid { background: #fdf0da; color: #8a5a10; }
 .chip.low { background: #e7f0e9; color: #1d5c34; }

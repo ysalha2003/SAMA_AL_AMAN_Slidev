@@ -1,54 +1,305 @@
-/* الهوية المؤقتة — كحلي عميق + خلفية فاتحة + أخضر/كهرماني محدود (لا شعار مخترع) */
+/* ═══════════════════════════════════════════════════════════
+   Design System — سما الأمان القابضة
+   Premium Slidev Deck — v2
+   ═══════════════════════════════════════════════════════════ */
 :root {
-  --navy: #0b3a5c;
-  --navy-deep: #072a44;
-  --ink: #1c2b33;
-  --muted: #5c6b73;
-  --line: #d5dde2;
-  --paper: #f6f8fa;
-  --green: #1d5c34;
-  --amber: #b07c1f;
-  --red: #8f2f26;
+  /* Core palette */
+  --deck-navy: #0b3a5c;
+  --deck-navy-deep: #072a44;
+  --deck-accent: #b07c1f;
+  --deck-accent-soft: rgba(176, 124, 31, 0.10);
+  --deck-green: #1d5c34;
+  --deck-red: #8f2f26;
+
+  /* Surfaces */
+  --deck-bg: #f6f8fa;
+  --deck-surface: #ffffff;
+  --deck-surface-hover: #f0f4f7;
+  --deck-border: #d5dde2;
+  --deck-border-accent: rgba(176, 124, 31, 0.30);
+
+  /* Text */
+  --deck-text: #1c2b33;
+  --deck-muted: #5c6b73;
+  --deck-heading: #0b3a5c;
+
+  /* Shape */
+  --deck-radius: 12px;
+  --deck-radius-sm: 8px;
+  --deck-shadow: 0 1px 2px rgba(11, 42, 60, 0.05), 0 6px 20px rgba(11, 42, 60, 0.03);
+  --deck-shadow-hover: 0 2px 8px rgba(11, 42, 60, 0.08), 0 12px 32px rgba(11, 42, 60, 0.05);
+  --deck-transition: 180ms ease;
+
+  /* Typography */
+  --font-sans: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
+/* ── Slide layout ─────────────────────────────────────── */
 .slidev-layout {
-  font-family: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
-  color: var(--ink);
+  font-family: var(--font-sans);
+  color: var(--deck-text);
   padding: 2.2rem 2.8rem;
 }
-.slidev-layout h1 { color: var(--navy); font-weight: 800; line-height: 1.15; }
-.slidev-layout h2 { color: var(--navy); font-weight: 800; }
-.slidev-layout h3 { color: var(--navy); }
-.slidev-layout a { color: var(--navy); }
 
-.eyebrow { color: var(--amber); font-weight: 800; font-size: .8rem; letter-spacing: .04em; margin-bottom: .3rem; }
-.lead { color: var(--muted); font-size: 1.02rem; line-height: 1.7; max-width: 62ch; }
+.slidev-layout h1 {
+  color: var(--deck-heading);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
 
-.cards { display: grid; gap: 12px; }
+.slidev-layout h2 {
+  color: var(--deck-heading);
+  font-weight: 750;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.slidev-layout h3 {
+  color: var(--deck-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  line-height: 1.55;
+}
+
+.slidev-layout strong {
+  color: var(--deck-accent);
+}
+
+.slidev-layout a {
+  color: var(--deck-navy);
+}
+
+/* ── Typography helpers ───────────────────────────────── */
+.eyebrow {
+  color: var(--deck-accent);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  margin-bottom: 0.3rem;
+}
+
+.lead {
+  color: var(--deck-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+/* ── Cards ────────────────────────────────────────────── */
+.cards {
+  display: grid;
+  gap: 14px;
+}
 .cards.cols-2 { grid-template-columns: 1fr 1fr; }
 .cards.cols-3 { grid-template-columns: repeat(3, 1fr); }
-.card { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 13px 16px; box-shadow: 0 10px 24px rgb(11 42 60 / 6%); }
-.card h3 { margin: 0 0 4px; font-size: .98rem; }
-.card p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.cards.cols-4 { grid-template-columns: repeat(4, 1fr); }
 
+.card {
+  border: 1px solid var(--deck-border);
+  border-left: 3px solid var(--deck-accent);
+  border-radius: var(--deck-radius);
+  background: var(--deck-surface);
+  padding: 16px 18px;
+  box-shadow: var(--deck-shadow);
+  transition: box-shadow var(--deck-transition), transform var(--deck-transition);
+}
+.card:hover {
+  box-shadow: var(--deck-shadow-hover);
+  transform: translateY(-1px);
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+.card p {
+  margin: 0;
+  color: var(--deck-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+/* ── Stats ────────────────────────────────────────────── */
 .stat { text-align: center; }
-.stat .num { font-size: 2.5rem; font-weight: 800; color: var(--navy); line-height: 1; }
-.stat .lbl { color: var(--muted); font-size: .78rem; margin-top: 4px; }
+.stat .num {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--deck-heading);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.stat .lbl {
+  color: var(--deck-muted);
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
 
-.slidev-layout table { border-collapse: collapse; width: 100%; font-size: .76rem; }
-.slidev-layout th, .slidev-layout td { border: 1px solid var(--line); padding: 6px 9px; text-align: start; vertical-align: top; }
-.slidev-layout th { background: var(--navy); color: #fff; font-weight: 700; }
-.slidev-layout tbody tr:nth-child(even) { background: #f4f7f9; }
+/* ── Tables ───────────────────────────────────────────── */
+.slidev-layout table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.76rem;
+}
+.slidev-layout th,
+.slidev-layout td {
+  border: 1px solid var(--deck-border);
+  padding: 7px 10px;
+  text-align: start;
+  vertical-align: top;
+}
+.slidev-layout th {
+  background: var(--deck-navy);
+  color: #fff;
+  font-weight: 700;
+}
+.slidev-layout tbody tr:nth-child(even) {
+  background: #f4f7f9;
+}
 
-.note-box { border-radius: 10px; padding: 8px 13px; font-size: .78rem; line-height: 1.6; background: #fdf3e3; color: #6f4a10; border: 1px solid #e3c890; }
-.decision-box { border-radius: 10px; padding: 10px 14px; background: #eef3f7; border: 1px solid #b7c8d8; color: var(--navy-deep); }
-ul.clean { list-style: none; padding: 0; margin: 0; }
-ul.clean li { padding: 5px 0; border-top: 1px solid #eef1f4; line-height: 1.6; }
-ul.clean li:first-child { border-top: 0; }
-.muted { color: var(--muted); }
+/* Center numbers in all table cells */
+.slidev-layout table .number,
+.slidev-layout table td.number {
+  text-align: center !important;
+  font-weight: 700;
+}
+
+/* ── Boxes ────────────────────────────────────────────── */
+.note-box {
+  border-radius: var(--deck-radius-sm);
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  background: var(--deck-accent-soft);
+  color: #6f4a10;
+  border: 1px solid var(--deck-border-accent);
+}
+
+.decision-box {
+  border-radius: var(--deck-radius-sm);
+  padding: 12px 16px;
+  background: #eef3f7;
+  border: 1px solid #b7c8d8;
+  border-left: 3px solid var(--deck-navy);
+  color: var(--deck-navy-deep);
+}
+
+/* ── Lists ────────────────────────────────────────────── */
+ul.clean, ol.clean {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ul.clean li, ol.clean li {
+  padding: 6px 0;
+  border-top: 1px solid #eef1f4;
+  line-height: 1.6;
+}
+ul.clean li:first-child, ol.clean li:first-child {
+  border-top: 0;
+}
+
+/* ── Cover slide ──────────────────────────────────────── */
 .cover, .cover h1 { color: #fff; }
+.cover h1 {
+  font-size: 2.8rem;
+  margin: 0.2rem 0 0.6rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
 
-/* فواصل الأقسام: خلفية كحلية داكنة كالغلاف لتباين صحيح للعنوان الفرعي */
-.slidev-layout.section { background: linear-gradient(135deg, #072a44, #0b3a5c 62%, #0e4467); color: #fff; }
+/* ── Section dividers ─────────────────────────────────── */
+.slidev-layout.section {
+  background: linear-gradient(135deg, #072a44, #0b3a5c 62%, #0e4467);
+  color: #fff;
+}
 .slidev-layout.section h1 { color: #fff; }
 .slidev-layout.section p { color: #cbdcea !important; }
+
+/* ── Two-col layout stats ─────────────────────────────── */
+.slidev-layout .slidev-cols .slidev-col:not(:first-child) .stat .num {
+  color: var(--deck-accent);
+}
+
+/* ── Muted text ───────────────────────────────────────── */
+.muted { color: var(--deck-muted); }
+
+/* ── Progressive reveal animation ─────────────────────── */
+.slidev-vclick-target {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.slidev-vclick-hidden {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+/* ── Mermaid diagrams ─────────────────────────────────── */
+/* A wide flowchart (many sibling nodes) can be intrinsically wider than the
+   slide. max-width alone is not always enough to bound an <svg> that also
+   carries explicit width/height attributes, so the diagram can render with
+   its outermost nodes pushed past the slide edge. width:100% !important
+   forces the SVG itself to the container's width — after that, max-width is
+   just a safety net — so no node can ever sit outside the visible frame. */
+.slidev-layout .mermaid,
+.slidev-layout div[class*="mermaid"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: ltr;
+  unicode-bidi: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+  border: 1px solid var(--deck-border, #d5dde2);
+  border-radius: var(--deck-radius, 12px);
+  box-shadow: var(--deck-shadow, 0 1px 2px rgba(11, 42, 60, 0.05), 0 6px 20px rgba(11, 42, 60, 0.03));
+}
+.slidev-layout .mermaid svg {
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  filter: drop-shadow(0 1px 1px rgba(11, 42, 60, 0.06));
+}
+/* Force arrow label text to be visible */
+.slidev-layout .mermaid .edgeLabel {
+  color: #0b3a5c !important;
+  background-color: #fff !important;
+  font-weight: 600;
+}
+.slidev-layout .mermaid .edgeLabel text {
+  fill: #0b3a5c !important;
+}
+.slidev-layout .mermaid .relationLabel {
+  color: #0b3a5c !important;
+}
+.slidev-layout .mermaid .relationLabel text {
+  fill: #0b3a5c !important;
+}
+/* Softer, more premium node strokes and connector lines */
+.slidev-layout .mermaid .node rect,
+.slidev-layout .mermaid .node polygon,
+.slidev-layout .mermaid .node path {
+  stroke-width: 1.4px !important;
+}
+.slidev-layout .mermaid .edgePath .path {
+  stroke-width: 1.6px !important;
+}
+.slidev-layout .mermaid marker path {
+  fill: #9aa9b1 !important;
+  stroke: #9aa9b1 !important;
+}
+
+/* ── Print / export ───────────────────────────────────── */
+@media print {
+  .slidev-layout { padding: 1.6rem 2rem; }
+  .card { box-shadow: none !important; transform: none !important; }
+  .slidev-vclick-hidden { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+}

@@ -6,8 +6,14 @@ htmlAttrs:
   lang: ar
   dir: rtl
 class: text-right
+colorSchema: light
+aspectRatio: 16/9
+transition: fade
 fonts:
-  arabic: Noto Kufi Arabic
+  sans: Noto Kufi Arabic
+  mono: JetBrains Mono
+themeConfig:
+  primary: '#0b3a5c'
 mdc: true
 ---
 
@@ -30,15 +36,19 @@ mdc: true
 <p class="lead">ينقل هذا العرض المقترح من مستند إلى قرار. يوضح الوضع الحالي، والمشكلات، والهيكل المقترح، ومسار العمل من الفرصة إلى ما بعد البيع، والمؤشرات والميزانية والمخاطر — بلغة الإدارة، ومع تمييز واضح لكل قيمة.</p>
 
 <div class="cards cols-3" style="margin-top:1.2rem">
-<div class="card"><h3>ماذا سترى؟</h3><p>الوضع، الهيكل، الأدوار، المسار، التسويق، الأنظمة، المؤشرات، الميزانية، الجدول، المخاطر.</p></div>
-<div class="card"><h3>كيف تقرأ الأرقام؟</h3><p>كل قيمة تحمل شارة: <StatusBadge tag="وضع حالي" /> <StatusBadge tag="مقترح" /> <StatusBadge tag="هدف مستهدف" /> <StatusBadge tag="تقدير أولي" /> <StatusBadge tag="يحتاج تأكيدًا" />.</p></div>
-<div class="card"><h3>ما المطلوب منكم؟</h3><p>خمسة قرارات إدارية في الشريحة التالية، ثم سبعة بنود تحتاج تأكيدًا قبل التنفيذ.</p></div>
+<div class="card" v-click><h3>ماذا سترى؟</h3><p>الوضع، الهيكل، الأدوار، المسار، التسويق، الأنظمة، المؤشرات، الميزانية، الجدول، المخاطر.</p></div>
+<div class="card" v-click><h3>كيف تقرأ الأرقام؟</h3><p>كل قيمة تحمل شارة: <StatusBadge tag="وضع حالي" /> <StatusBadge tag="مقترح" /> <StatusBadge tag="هدف مستهدف" /> <StatusBadge tag="تقدير أولي" /> <StatusBadge tag="يحتاج تأكيدًا" />.</p></div>
+<div class="card" v-click><h3>ما المطلوب منكم؟</h3><p>خمسة قرارات إدارية في الشريحة التالية، ثم سبعة بنود تحتاج تأكيدًا قبل التنفيذ.</p></div>
 </div>
 
 <div style="margin-top:1.2rem"><SectionNav /></div>
 
 <!--
-الرسالة: العرض منظم في ستة أقسام، وكل قيمة موسومة بحالتها حتى لا تُقرأ التقديرات كأنها نتائج. أشر إلى شريط الأقسام كوسيلة تنقل غير خطية أثناء النقاش.
+الرسالة: العرض منظم في ستة أقسام، وكل قيمة موسومة بحالتها حتى لا تُقرأ التقديرات كأنها نتائج.
+
+[click] اشريط الأقسام كوسيلة تنقل غير خطية أثناء النقاش.
+
+[click] شرح شارات الحالة وكيفية قراءة كل رقم.
 -->
 
 ---
@@ -47,13 +57,13 @@ mdc: true
 
 <div style="display:flex;gap:1.5rem;align-items:flex-start">
 <div style="flex:1">
-<ol class="clean" style="font-size:1.05rem">
-<li>① اعتماد الهيكل التنظيمي المستهدف.</li>
-<li>② تأكيد المسؤولين والأعداد الفعلية في كل فرع.</li>
-<li>③ اعتماد ميزانية التقنية والتسويق.</li>
-<li>④ اعتماد نظام مركزي لإدارة العملاء والمهام والمشاريع.</li>
-<li>⑤ تعيين مسؤول داخلي يتابع التطبيق والتزام الفرق.</li>
-</ol>
+<ul class="clean" style="font-size:1.05rem">
+<li v-click>① اعتماد الهيكل التنظيمي المستهدف.</li>
+<li v-click>② تأكيد المسؤولين والأعداد الفعلية في كل فرع.</li>
+<li v-click>③ اعتماد ميزانية التقنية والتسويق.</li>
+<li v-click>④ اعتماد نظام مركزي لإدارة العملاء والمهام والمشاريع.</li>
+<li v-click>⑤ تعيين مسؤول داخلي يتابع التطبيق والتزام الفرق.</li>
+</ul>
 </div>
 <div style="width:230px" class="decision-box">
 <StatusBadge tag="قرار مطلوب" />
@@ -62,7 +72,11 @@ mdc: true
 </div>
 
 <!--
-الهدف: وضع القرارات أمام الإدارة مبكرًا. الرسالة أن الموافقة على هذه الخمسة تكفي لبدء التأسيس. الأسئلة المتوقعة: من هو المسؤول الداخلي؟ وما كلفة النظام المركزي؟ الإجابتان في قسمي الهيكل والأنظمة.
+الهدف: وضع القرارات أمام الإدارة مبكرًا.
+
+[click] الخمسة قرارات تفتح التنفيذ.
+
+[click] الأسئلة المتوقعة: من هو المسؤول الداخلي؟ وما كلفة النظام المركزي؟ الإجابتان في قسمي الهيكل والأنظمة.
 -->
 
 ---
@@ -72,7 +86,7 @@ mdc: true
 <p class="lead">تواجه الشركة تحديات تشغيلية واضحة: غياب هيكل موحّد للمبيعات، وتشتّت الفرص بين المندوبين، وبطء مسار المناقصات، وغياب نظام مهام يكشف من أنجز ومن تأخر. يقترح هذا المقترح إعادة هيكلة مبسطة تناسب شركة بحجم 45 موظفًا وفرعين، بأدوار ومسارات ومؤشرات واضحة.</p>
 
 <div class="cards cols-2" style="margin-top:1rem">
-<div class="card"><h3>النتيجة المستهدفة</h3>
+<div class="card" v-click><h3>النتيجة المستهدفة</h3>
 <ul class="clean" style="font-size:.8rem">
 <li>وضوح المسؤوليات وعدم تداخل الصلاحيات.</li>
 <li>تدفق منتظم للعملاء المحتملين والفرص.</li>
@@ -81,7 +95,7 @@ mdc: true
 </ul>
 <div style="margin-top:.5rem"><DetailDrawer label="النتائج المستهدفة السبع كاملة" title="النتيجة المستهدفة"><ul><li>وضوح المسؤوليات وعدم تداخل الصلاحيات.</li><li>تدفق منتظم للعملاء المحتملين والفرص الجديدة.</li><li>تقليل زمن إعداد العروض والمناقصات ومتابعتها.</li><li>توزيع العمل بصورة متوازنة مع مسؤول واضح لكل مهمة.</li><li>قياس أداء الفرق من خلال مؤشرات قابلة للمتابعة.</li><li>ربط المبيعات والتنفيذ وخدمة ما بعد البيع في مسار واحد موثّق.</li><li>تأسيس قاعدة تشغيلية قابلة للتوسع مع نمو الشركة.</li></ul></DetailDrawer></div>
 </div>
-<div class="card"><h3>المجالات</h3>
+<div class="card" v-click><h3>المجالات</h3>
 <p><span class="term">Civil</span> · Electromechanical · <ArabicTermTooltip en="Low Current" ar="التيار الخفيف" explanation="أنظمة الجهد المنخفض مثل الشبكات والإنذار والمراقبة." /> · Security Systems · Fire and Safety Systems · IT Solutions · Camera Systems · <ArabicTermTooltip en="CCTV" ar="الدوائر التلفزيونية المغلقة" explanation="أنظمة كاميرات المراقبة." /></p>
 </div>
 </div>
@@ -109,11 +123,19 @@ mdc: true
 -->
 
 ---
-layout: section
+layout: two-cols
 ---
 
 # القسم الثاني — الوضع الحالي
-<p style="color:#cbdcea">المشكلات السبع وأثرها، ولماذا يجب التغيير</p>
+
+المشكلات السبع وأثرها، ولماذا يجب التغيير
+
+::right::
+
+<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding-left:2rem;">
+<div class="stat"><div class="num">7</div><div class="lbl">مشكلات تشغيلية</div></div>
+<div class="stat" style="margin-top:1rem"><div class="num">4</div><div class="lbl">مجالات الأثر</div></div>
+</div>
 
 ---
 
@@ -130,10 +152,10 @@ layout: section
 # أثر المشكلات على التشغيل
 
 <div class="cards cols-2">
-<div class="card"><h3>على الفرص</h3><p>هدر الوقت وضياع الفرص بسبب العمل العشوائي وبطء مسار المناقصات، وعدم استقرار تدفق الفرص لغياب التسويق الهاتفي.</p></div>
-<div class="card"><h3>على المسؤولية</h3><p>تداخل الصلاحيات وغياب المساءلة، وتكدّس العمل على فرد أو فردين وخمول الآخرين.</p></div>
-<div class="card"><h3>على العميل</h3><p>جودة تواصل منخفضة بسبب ضعف التأهيل، وبطء الاستجابة في مسار العرض والمتابعة.</p></div>
-<div class="card"><h3>على القرار</h3><p>لا توجد بيانات موثوقة تكشف من أنجز ومن تأخر، فيصعب اتخاذ قرار مبني على أرقام.</p></div>
+<div class="card" v-click><h3>على الفرص</h3><p>هدر الوقت وضياع الفرص بسبب العمل العشوائي وبطء مسار المناقصات، وعدم استقرار تدفق فرص لغياب التسويق الهاتفي.</p></div>
+<div class="card" v-click><h3>على المسؤولية</h3><p>تداخل الصلاحيات وغياب المساءلة، وتكدّس العمل على فرد أو فردين وخمول الآخرين.</p></div>
+<div class="card" v-click><h3>على العميل</h3><p>جودة تواصل منخفضة بسبب ضعف التأهيل، وبطء الاستجابة في مسار العرض والمتابعة.</p></div>
+<div class="card" v-click><h3>على القرار</h3><p>لا توجد بيانات موثوقة تكشف من أنجز ومن تأخر، فيصعب اتخاذ قرار مبني على أرقام.</p></div>
 </div>
 
 <!--
@@ -146,7 +168,7 @@ layout: section
 
 <div style="display:flex;gap:1.6rem;align-items:center">
 <div style="flex:1">
-<ul class="clean" style="font-size:1rem">
+<ul class="clean" style="font-size:1rem" v-click>
 <li>الاعتماد على أفراد قلائل يجعل الإيراد هشًّا ويصعّب النمو.</li>
 <li>كل فرصة غير مسجّلة هي فرصة قد تُنسى أو تتأخر.</li>
 <li>بدون مؤشرات، لا يمكن معرفة أين يضيع الوقت أو المال.</li>
@@ -164,41 +186,72 @@ layout: section
 
 # الفجوة بين الوضع الحالي والنموذج المستهدف
 
-| البُعد | الوضع الحالي <StatusBadge tag="وضع حالي" /> | النموذج المستهدف <StatusBadge tag="مقترح" /> |
-|---|---|---|
-| هيكل المبيعات | غير واضح ومتداخل | هيكل موحّد بثلاثة مستويات |
-| الفرص | تُجلب عشوائيًا وتتشتت | <ArabicTermTooltip en="Lead" ar="عميل محتمل" explanation="جهة أبدت اهتمامًا ولم تُقيَّم بعد." /> مسجّل ← <ArabicTermTooltip en="Opportunity" ar="فرصة بيع" explanation="عميل محتمل جرى تقييم جديته." /> مُتابعة |
-| المناقصات | مسار بطيء | مسار عشر خطوات بمخرجات واضحة |
-| المهام | لا تُعرف حالتها | نظام مهام بمسؤول وتاريخ وحالة |
-| القياس | تقارير يدوية متفرقة | مؤشرات مرتبطة بسجلات النظام |
+| البُعد        | الوضع الحالي <StatusBadge tag="وضع حالي" /> | النموذج المستهدف <StatusBadge tag="مقترح" />                                                                                                                                                                    |
+| ------------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| هيكل المبيعات | غير واضح ومتداخل                            | هيكل موحّد بثلاثة مستويات                                                                                                                                                                                       |
+| الفرص         | تُجلب عشوائيًا وتتشتت                       | <ArabicTermTooltip en="Lead" ar="عميل محتمل" explanation="جهة أبدت اهتمامًا ولم تُقيَّم بعد." /> مسجّل ← <ArabicTermTooltip en="Opportunity" ar="فرصة بيع" explanation="عميل محتمل جرى تقييم جديته." /> مُتابعة |
+| المناقصات     | مسار بطيء                                   | مسار عشر خطوات بمخرجات واضحة                                                                                                                                                                                    |
+| المهام        | لا تُعرف حالتها                             | نظام مهام بمسؤول وتاريخ وحالة                                                                                                                                                                                   |
+| القياس        | تقارير يدوية متفرقة                         | مؤشرات مرتبطة بسجلات النظام                                                                                                                                                                                     |
 
 <!--
 الرسالة: الانتقال ليس قفزة بل ترتيب. كل صف يقابله عنصر لاحق في العرض. التقنية (ERPNext) هي ما يربط العمودين.
 -->
 
 ---
-layout: section
+layout: two-cols
 ---
 
 # القسم الثالث — الهيكل المقترح
-<p style="color:#cbdcea">الهيكل، الحوكمة بين الفرعين، الأدوار، وتوزيع الفريق</p>
+
+الهيكل، الحوكمة بين الفرعين، الأدوار، وتوزيع الفريق
+
+::right::
+
+<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding-left:2rem;">
+<div class="stat"><div class="num">3</div><div class="lbl">مستويات إدارية كحد أقصى</div></div>
+<div class="stat" style="margin-top:1rem"><div class="num">14–15</div><div class="lbl">موظفًا في المبيعات والتسويق</div></div>
+</div>
 
 ---
 
 # الهيكل التنظيمي العام
 
-```mermaid {scale: 0.56}
+```mermaid {scale: 0.62}
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#0b3a5c',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#072a44',
+    'lineColor': '#9aa9b1',
+    'secondaryColor': '#ffffff',
+    'secondaryTextColor': '#0b3a5c',
+    'secondaryBorderColor': '#0b3a5c',
+    'tertiaryColor': '#eef3f7',
+    'tertiaryTextColor': '#0b3a5c',
+    'tertiaryBorderColor': '#b7c8d8',
+    'fontSize': '15px',
+    'fontFamily': 'Noto Kufi Arabic, Segoe UI, Arial, sans-serif',
+    'textColor': '#0b3a5c'
+  },
+  'flowchart': { 'curve': 'basis', 'padding': 18, 'htmlLabels': true, 'nodeSpacing': 26, 'rankSpacing': 44 }
+}}%%
 flowchart TB
-  GM["المدير العام"]
-  SM["إدارة المبيعات والتسويق"]
-  PM["إدارة المشاريع"]
-  PR["المشتريات واللوجستيات"]
-  FIN["المالية والإدارية"]
-  IT["الدعم الفني والتقني"]
+  GM("المدير العام"):::tier0
+  SM("إدارة المبيعات والتسويق"):::tier1
+  PM("إدارة المشاريع"):::tier1
+  PR("المشتريات واللوجستيات"):::tier1
+  FIN("المالية والإدارية"):::tier1
+  IT("الدعم الفني والتقني"):::tier1
   GM --> SM & PM & PR & FIN & IT
-  SM --> S1["مبيعات جدة"] & S2["مبيعات الرياض"] & S3["التسويق والمحتوى"] & S4["Telemarketing"]
-  PM --> P1["مشرفو المشاريع"] & P2["فرق التنفيذ"]
-  FIN --> F1["المحاسبة"] & F2["الموارد البشرية"] & F3["الشؤون الإدارية"]
+  SM --> S1("مبيعات جدة"):::tier2 & S2("مبيعات الرياض"):::tier2 & S3("التسويق والمحتوى"):::tier2 & S4("Telemarketing"):::tier2
+  PM --> P1("مشرفو المشاريع"):::tier2 & P2("فرق التنفيذ"):::tier2
+  FIN --> F1("المحاسبة"):::tier2 & F2("الموارد البشرية"):::tier2 & F3("الشؤون الإدارية"):::tier2
+
+  classDef tier0 fill:#0b3a5c,stroke:#072a44,color:#ffffff,stroke-width:2px,rx:10,ry:10
+  classDef tier1 fill:#ffffff,stroke:#0b3a5c,color:#0b3a5c,stroke-width:1.6px,rx:9,ry:9
+  classDef tier2 fill:#eef3f7,stroke:#b7c8d8,color:#0b3a5c,stroke-width:1px,rx:7,ry:7
 ```
 
 <p class="muted" style="font-size:.8rem;margin-top:.4rem">ثلاثة مستويات كحد أقصى. الدعم الفني يشمل <bdi dir="ltr">IT</bdi> والأنظمة الأمنية والحريق. <StatusBadge tag="مقترح" /></p>
@@ -261,9 +314,9 @@ flowchart TB
 # التخصص والتدريب والزيارات
 
 <div class="cards cols-3">
-<div class="card"><h3>التخصص</h3><p>كل مندوب يتخصص في مجال أو مجالين (Security, Fire Safety, IT, Camera/CCTV, Electromechanical) ويعرف ماذا يقدم ولمن.</p></div>
-<div class="card"><h3>التدريب</h3><p>دورة تأهيلية أسبوع لكل مندوب جديد: المنتجات، العميل المستهدف، آليات <ArabicTermTooltip en="CRM" ar="إدارة علاقات العملاء" explanation="نظام لتسجيل العملاء والفرص والعروض والمتابعة." />، وقواعد العروض.</p></div>
-<div class="card"><h3>الزيارات</h3><p>لا زيارة بدون <ArabicTermTooltip en="Lead" ar="عميل محتمل" explanation="فرصة مجهزة مسبقًا." /> مجهّز من Telemarketing أو قاعدة البيانات. لا خروج عشوائي للبحث.</p></div>
+<div class="card" v-click><h3>التخصص</h3><p>كل مندوب يتخصص في مجال أو مجالين (Security, Fire Safety, IT, Camera/CCTV, Electromechanical) ويعرف ماذا يقدم ولمن.</p></div>
+<div class="card" v-click><h3>التدريب</h3><p>دورة تأهيلية أسبوع لكل مندوب جديد: المنتجات، العميل المستهدف، آليات <ArabicTermTooltip en="CRM" ar="إدارة علاقات العملاء" explanation="نظام لتسجيل العملاء والفرص والعروض والمتابعة." />، وقواعد العروض.</p></div>
+<div class="card" v-click><h3>الزيارات</h3><p>لا زيارة بدون <ArabicTermTooltip en="Lead" ar="عميل محتمل" explanation="فرصة مجهزة مسبقًا." /> مجهّز من Telemarketing أو قاعدة البيانات. لا خروج عشوائي للبحث.</p></div>
 </div>
 
 <!--
@@ -271,11 +324,19 @@ flowchart TB
 -->
 
 ---
-layout: section
+layout: two-cols
 ---
 
 # القسم الرابع — مسار العمل
-<p style="color:#cbdcea">من الفرصة إلى التسليم، القواعد الذهبية، وما بعد البيع</p>
+
+من الفرصة إلى التسليم، القواعد الذهبية، وما بعد البيع
+
+::right::
+
+<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding-left:2rem;">
+<div class="stat"><div class="num">10</div><div class="lbl">خطوات مسار العمل</div></div>
+<div class="stat" style="margin-top:1rem"><div class="num">4</div><div class="lbl">قواعد ذهبية</div></div>
+</div>
 
 ---
 
@@ -331,8 +392,8 @@ layout: section
 # نظام إدارة المهام والتصعيد
 
 <div class="cards cols-2">
-<div class="card"><h3>قواعد التوزيع</h3><ul class="clean" style="font-size:.8rem"><li>مسؤول واحد واضح لكل مهمة.</li><li>تاريخ تسليم محدد.</li><li>الحالة: جديد ← قيد التنفيذ ← مكتمل ← متأخر.</li><li>التأخير المعطّل يُبلّغ المشرف تلقائيًا.</li></ul></div>
-<div class="card"><h3>ما يظهر في النظام</h3><ul class="clean" style="font-size:.8rem"><li>لوحة مهام شخصية لكل مندوب.</li><li>لوحة مشرف ترى الفريق كله.</li><li>تقرير أسبوعي يوم الخميس.</li><li>تنبيهات تأخير تلقائية.</li></ul></div>
+<div class="card" v-click><h3>قواعد التوزيع</h3><ul class="clean" style="font-size:.8rem"><li>مسؤول واحد واضح لكل مهمة.</li><li>تاريخ تسليم محدد.</li><li>الحالة: جديد ← قيد التنفيذ ← مكتمل ← متأخر.</li><li>التأخير المعطّل يُبلّغ المشرف تلقائيًا.</li></ul></div>
+<div class="card" v-click><h3>ما يظهر في النظام</h3><ul class="clean" style="font-size:.8rem"><li>لوحة مهام شخصية لكل مندوب.</li><li>لوحة مشرف ترى الفريق كله.</li><li>تقرير أسبوعي يوم الخميس.</li><li>تنبيهات تأخير تلقائية.</li></ul></div>
 </div>
 
 <div class="note-box" style="margin-top:.8rem">الحد الأدنى لكل مهمة: معرّف، مسؤول واحد، تاريخ استحقاق، حالة، أولوية، وصف المخرج، وفرصة أو مشروع مرتبط. <StatusBadge tag="مقترح" /></div>
@@ -342,11 +403,19 @@ layout: section
 -->
 
 ---
-layout: section
+layout: two-cols
 ---
 
 # القسم الخامس — التسويق والأنظمة
-<p style="color:#cbdcea">القنوات، المحتوى، والمنظومة التقنية</p>
+
+القنوات، المحتوى، والمنظومة التقنية
+
+::right::
+
+<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding-left:2rem;">
+<div class="stat"><div class="num">6</div><div class="lbl">قنوات تسويقية</div></div>
+<div class="stat" style="margin-top:1rem"><div class="num">1</div><div class="lbl">نظام مركزي ERPNext</div></div>
+</div>
 
 ---
 
@@ -374,15 +443,35 @@ layout: section
 
 # العلاقة بين ERPNext والوحدات
 
-```mermaid {scale: 0.7}
+```mermaid {scale: 0.68}
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#0b3a5c',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#072a44',
+    'lineColor': '#9aa9b1',
+    'secondaryColor': '#eef3f7',
+    'secondaryTextColor': '#0b3a5c',
+    'secondaryBorderColor': '#b7c8d8',
+    'tertiaryColor': '#f6f8fa',
+    'fontSize': '15px',
+    'fontFamily': 'Noto Kufi Arabic, Segoe UI, Arial, sans-serif',
+    'textColor': '#0b3a5c'
+  },
+  'flowchart': { 'curve': 'basis', 'padding': 18, 'htmlLabels': true, 'nodeSpacing': 30, 'rankSpacing': 50 }
+}}%%
 flowchart RL
-  ERP["ERPNext — النظام المركزي"]
-  ERP --> CRM["CRM: العملاء والفرص والعروض"]
-  ERP --> PRJ["المشاريع والمهام"]
-  ERP --> ACC["المحاسبة والمخزون"]
-  ERP --> WEB["الموقع — Frappe Builder"]
+  ERP("ERPNext — النظام المركزي"):::tier0
+  ERP --> CRM("CRM: العملاء والفرص والعروض"):::tier2
+  ERP --> PRJ("المشاريع والمهام"):::tier2
+  ERP --> ACC("المحاسبة والمخزون"):::tier2
+  ERP --> WEB("الموقع — Frappe Builder"):::tier2
   CRM -->|"عرض مقبول"| PRJ
-  PRJ -->|"مهام بمسؤول وتاريخ"| TASK["Task Manager"]
+  PRJ -->|"مهام + مسؤول + تاريخ"| TASK("Task Manager"):::tier2
+
+  classDef tier0 fill:#0b3a5c,stroke:#072a44,color:#ffffff,stroke-width:2px,rx:10,ry:10
+  classDef tier2 fill:#eef3f7,stroke:#b7c8d8,color:#0b3a5c,stroke-width:1px,rx:7,ry:7
 ```
 
 <p class="muted" style="font-size:.78rem;margin-top:.4rem">النظام الواحد يربط الفرصة بالعرض بالمشروع بالمهمة، ويغذّي المؤشرات من السجلات مباشرة. <StatusBadge tag="مقترح" /></p>
@@ -392,11 +481,19 @@ flowchart RL
 -->
 
 ---
-layout: section
+layout: two-cols
 ---
 
 # القسم السادس — القياس والتنفيذ
-<p style="color:#cbdcea">المؤشرات، الميزانية، الجدول، المخاطر، والتوصية</p>
+
+المؤشرات، الميزانية، الجدول، المخاطر، والتوصية
+
+::right::
+
+<div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding-left:2rem;">
+<div class="stat"><div class="num">6</div><div class="lbl">أشهر للتنفيذ</div></div>
+<div class="stat" style="margin-top:1rem"><div class="num">7,000–10,000</div><div class="lbl">ريال شهريًا</div></div>
+</div>
 
 ---
 
@@ -407,7 +504,11 @@ layout: section
 <p class="muted" style="font-size:.72rem;margin-top:.4rem">جميع القيم <StatusBadge tag="هدف مستهدف" /> — تُراجع أسبوعيًا على مستوى المشرف وشهريًا على مستوى الإدارة، وترتبط بسجلات النظام.</p>
 
 <!--
-الهدف: عرض المؤشرات كأهداف لا نتائج. الرسالة: الأرقام قابلة للقياس ومرتبطة بالنظام. أكّد أنها أهداف مقترحة تُضبط بعد أول شهر.
+الهدف: عرض المؤشرات كأهداف لا نتائج.
+
+[click] الأرقام قابلة للقياس ومرتبطة بالنظام.
+
+[click] أكّد أنها أهداف مقترحة تُضبط بعد أول شهر.
 -->
 
 ---
@@ -457,8 +558,8 @@ layout: section
 # معايير نجاح أول ستة أشهر
 
 <div class="cards cols-2">
-<div class="card"><h3>الانضباط التشغيلي</h3><ul class="clean" style="font-size:.8rem"><li>تسجيل جميع العملاء المحتملين والعروض في النظام.</li><li>مسؤول وتاريخ استحقاق لكل مهمة.</li><li>تطبيق القواعد الذهبية الأربع على كل فرصة جديدة.</li></ul></div>
-<div class="card"><h3>القياس والمراجعة</h3><ul class="clean" style="font-size:.8rem"><li>تقرير أسبوعي ثابت لفريقي جدة والرياض.</li><li>بدء قياس مؤشرات المبيعات والتسويق والتسويق الهاتفي وخدمة العملاء.</li><li>مراجعة بعد 30 يومًا ثم شهريًا حتى نهاية الشهر السادس.</li><li>بيانات كافية لقرار التوسع أو التوظيف.</li></ul></div>
+<div class="card" v-click><h3>الانضباط التشغيلي</h3><ul class="clean" style="font-size:.8rem"><li>تسجيل جميع العملاء المحتملين والعروض في النظام.</li><li>مسؤول وتاريخ استحقاق لكل مهمة.</li><li>تطبيق القواعد الذهبية الأربع على كل فرصة جديدة.</li></ul></div>
+<div class="card" v-click><h3>القياس والمراجعة</h3><ul class="clean" style="font-size:.8rem"><li>تقرير أسبوعي ثابت لفريقي جدة والرياض.</li><li>بدء قياس مؤشرات المبيعات والتسويق والتسويق الهاتفي وخدمة العملاء.</li><li>مراجعة بعد 30 يومًا ثم شهريًا حتى نهاية الشهر السادس.</li><li>بيانات كافية لقرار التوسع أو التوظيف.</li></ul></div>
 </div>
 
 <!--
@@ -482,7 +583,11 @@ layout: section
 <div style="margin-top:1rem"><GlossaryDrawer /> <span class="muted" style="font-size:.75rem">· الملاحق تلي هذه الشريحة</span></div>
 
 <!--
-الهدف: إغلاق واضح بقرار. الرسالة: القرار اليوم يفتح التأسيس غدًا. افتح قاموس المصطلحات إن سُئل عن أي مصطلح. الملاحق متاحة للنقاش التفصيلي.
+الهدف: إغلاق واضح بقرار.
+
+[click] القرار اليوم يفتح التأسيس غدًا.
+
+[click] افتح قاموس المصطلحات إن سُئل عن أي مصطلح. الملاحق متاحة للنقاش التفصيلي.
 -->
 
 ---
@@ -490,6 +595,7 @@ layout: section
 ---
 
 # الملاحق
+
 <p style="color:#cbdcea">الجداول الكاملة ومرجع المحتوى — للنقاش التفصيلي</p>
 
 ---
