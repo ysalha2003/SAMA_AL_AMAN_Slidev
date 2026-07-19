@@ -98,7 +98,7 @@ mdc: true
 <div style="margin-top:.5rem"><DetailDrawer label="النتائج المستهدفة السبع كاملة" title="النتيجة المستهدفة"><ul><li>وضوح المسؤوليات وعدم تداخل الصلاحيات.</li><li>تدفق منتظم للعملاء المحتملين والفرص الجديدة.</li><li>تقليل زمن إعداد العروض والمناقصات ومتابعتها.</li><li>توزيع العمل بصورة متوازنة مع مسؤول واضح لكل مهمة.</li><li>قياس أداء الفرق من خلال مؤشرات قابلة للمتابعة.</li><li>ربط المبيعات والتنفيذ وخدمة ما بعد البيع في مسار واحد موثّق.</li><li>تأسيس قاعدة تشغيلية قابلة للتوسع مع نمو الشركة.</li></ul></DetailDrawer></div>
 </div>
 <div class="card" v-click><h3>المجالات</h3>
-<p><span class="term">Civil</span> · Electromechanical · <ArabicTermTooltip en="Low Current" ar="التيار الخفيف" explanation="أنظمة الجهد المنخفض مثل الشبكات والإنذار والمراقبة." /> · Security Systems · Fire and Safety Systems · IT Solutions · Camera Systems · <ArabicTermTooltip en="CCTV" ar="الدوائر التلفزيونية المغلقة" explanation="أنظمة كاميرات المراقبة." /></p>
+<DomainExplorer />
 </div>
 </div>
 
