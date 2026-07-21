@@ -6,3 +6,10 @@ dist-preview/
 qa-*.png
 qb-*.png
 .DS_Store
+source-documents/
+reports/
+sama-al-aman.pdf
+.env
+.env.*
+!.env.example
+Thumbs.db
